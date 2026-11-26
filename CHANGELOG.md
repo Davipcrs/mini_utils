@@ -77,3 +77,7 @@ Init Project:
 
 - Convert usage of flutter/material.dart to material_ui/material_ui.dart
 - Readme modifications
+
+## VERSION: 1.0.1
+
+- Modifications on the loginScreen widget

@@ -8,10 +8,10 @@ Widget loginScreen({
   required BuildContext context,
   required Function onSubmit,
   required Function onCancel,
-  required Function onChangePassword,
   required TextEditingController loginController,
   required TextEditingController passwordController,
   Function? onCreateUser,
+  Function? onChangePassword,
   Color? backgroundColor,
   Color? foregroundColor,
   Color? buttonBackgroundColor,
@@ -20,6 +20,7 @@ Widget loginScreen({
   TextStyle? createUserTextStyle,
   TextStyle? forgetPasswordTextStyle,
   String? customGreetingText,
+  double? widgetMaxHeight,
 }) {
   // Constants
   backgroundColor ??= Theme.of(context).colorScheme.surfaceContainer;
@@ -31,6 +32,7 @@ Widget loginScreen({
   customGreetingTextStyle ??= TextStyle(color: foregroundColor, fontSize: 23);
   forgetPasswordTextStyle ??= TextStyle(color: foregroundColor);
   createUserTextStyle ??= TextStyle(color: foregroundColor);
+  widgetMaxHeight ??= 700;
 
   bool isObscured = true;
 
@@ -39,6 +41,7 @@ Widget loginScreen({
       return Scaffold(
         body: Center(
           child: Container(
+            constraints: BoxConstraints(maxHeight: widgetMaxHeight!),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
               boxShadow: [
@@ -93,12 +96,12 @@ Widget loginScreen({
                           color: foregroundColor,
                         ),
                         labelText: "Password",
-                        suffixIcon: CdevCustomElevatedButton(
+                        suffixIcon: IconButton(
                           style: ElevatedButton.styleFrom(
                             minimumSize: const Size(48, 48),
                             padding: EdgeInsets.zero,
                           ),
-                          child: Icon(
+                          icon: Icon(
                             isObscured
                                 ? Icons.visibility
                                 : Icons.visibility_off,
@@ -120,7 +123,7 @@ Widget loginScreen({
                       onCreateUser != null
                           ? Padding(
                               padding: const EdgeInsets.only(right: 12.0),
-                              child: CdevCustomElevatedButton(
+                              child: TextButton(
                                 onPressed: () {
                                   onCreateUser();
                                 },
@@ -132,15 +135,17 @@ Widget loginScreen({
                             )
                           : const SizedBox
                               .shrink(), // Create Button only if the function is defined
-                      CdevCustomElevatedButton(
-                        onPressed: () {
-                          onChangePassword();
-                        },
-                        child: Text(
-                          "Recover Password",
-                          style: forgetPasswordTextStyle,
-                        ),
-                      ),
+                      onChangePassword != null
+                          ? TextButton(
+                              onPressed: () {
+                                onChangePassword();
+                              },
+                              child: Text(
+                                "Recover Password",
+                                style: forgetPasswordTextStyle,
+                              ),
+                            )
+                          : const SizedBox.shrink(),
                     ],
                   ),
                   Expanded(

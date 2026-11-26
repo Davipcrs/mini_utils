@@ -1,6 +1,6 @@
 name: mini_utils
 description: "Flutter mini Widgets and Utils Package - Contains basic Widgets, Themes, Functions and Dialogs"
-version: 1.0.1-mui
+version: 1.0.1
 homepage: https://github.com/Davipcrs/mini_utils
 
 environment:
